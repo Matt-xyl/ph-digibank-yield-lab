@@ -7,6 +7,15 @@ A Philippine digital-bank research tool for a fixed **10 December 2026** rate sn
 
 Over 22 earning days, suppose a qualified existing Maya customer has ₱250,000 and the wallet mission costs ₱100 extra. Keeping ₱100,000 in Maya and ₱150,000 in Own It models ₱660.86 of total net earnings. Keeping the entire deposit at the best eligible single bank, Maya, models ₱599.18. **The difference is ₱61.68.** Remove the boost and Own It takes the whole deposit. This is not a recommendation to open or fund an account.
 
+## Branches & Major Variants
+
+| Offline experiment | Finding |
+|---|---|
+| [Robust allocation](https://github.com/Matt-xyl/ph-digibank-yield-lab/tree/variant/robust-allocation) | On three synthetic rate paths, a ₱40,000/₱70,000 split raises worst-case modeled interest from ₱60.27 to ₱252.05. |
+| [Transfer schedule](https://github.com/Matt-xyl/ph-digibank-yield-lab/tree/variant/transfer-schedule) | Two dated moves and ₱0.40 of fees yield ₱6.3397 in the small synthetic example; more than one schedule is optimal. |
+
+These experiments use invented rates and accounts. They are not new disclosures for the five-bank historical calculator.
+
 ## Method
 
 - Count pesos at the margin. For each funded account, integrate the nominal rate over its balance bands, multiply by earning days divided by its own annual day-count basis, deduct the modeled 20% resident-individual final interest tax, then subtract the specified fixed fees and incremental mission cost.
