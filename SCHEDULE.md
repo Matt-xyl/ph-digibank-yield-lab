@@ -1,6 +1,6 @@
 # When a transfer today constrains tomorrow
 
-On a synthetic ₱500 opening balance, B offers the better rate in the first 30 days, then A leads for the next 30. Although ₱200 can be moved on day one, the exact best schedule moves only **₱100 to B**, then **₱100 back to A**, the maximum return transfer. A dated ₱50 external deposit arrives in A before the second move. After two ₱0.20 fees, the model earns **₱6.3397**. Account names A/B and rates in this experiment are fictional.
+On a synthetic ₱500 opening balance, B offers the better rate in the first 30 days, then A leads for the next 30. Although ₱200 can be moved on day one, the solver returns an optimal schedule that moves only **₱100 to B**, then **₱100 back to A**, the maximum return transfer. A dated ₱50 external deposit arrives in A before the second move. After two ₱0.20 fees, the model earns **₱6.3397**. The optimum is not unique: moving any amount from ₱100 through ₱200 on day one, then returning ₱100, earns exactly the same total. The first and second intervals have equal length and opposite rate spreads, so the extra amount earns in the first interval exactly what it gives up in the second. The tie rule selects the largest ending A balance. Account names A/B and rates in this experiment are fictional.
 
 | Decision date | Earning interval | A / B annual net rates | Maximum transfer | External cash flow into A |
 |---|---|---|---:|---:|
