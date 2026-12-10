@@ -3,7 +3,7 @@
 
 A Philippine digital-bank research tool for a fixed **10 December 2026** rate snapshot. Compare five banks on the same deposit, eligibility, transfer pattern and number of days. The model compares **after-tax pesos**, not headline percentages.
 
-**[Open the calculator](docs/index.html)** from a local checkout, **[read the worked example](docs/guide.html)**, or browse the **[dated input data](docs/data/rates.json)**. GitHub’s file view displays HTML as source; open the Pages site or download the repository and open `docs/index.html`. No installation or account connection is required.
+**[Open the live calculator](https://matt-xyl.github.io/ph-digibank-yield-lab/)**, [open the offline copy](docs/index.html) from a local checkout, **[read the worked example](docs/guide.html)**, or browse the **[dated input data](docs/data/rates.json)**. GitHub’s file view displays HTML as source; open the Pages site or download the repository and open `docs/index.html`. No installation or account connection is required.
 
 Over 22 earning days, suppose a qualified existing Maya customer has ₱250,000 and the wallet mission costs ₱100 extra. Keeping ₱100,000 in Maya and ₱150,000 in Own It models ₱660.86 of total net earnings. Keeping the entire deposit at the best eligible single bank, Maya, models ₱599.18. **The difference is ₱61.68.** Remove the boost and Own It takes the whole deposit. This is not a recommendation to open or fund an account.
 
