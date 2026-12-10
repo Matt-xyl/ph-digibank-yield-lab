@@ -1,0 +1,159 @@
+{
+  "as_of_manila": "2026-12-10",
+  "scope": "17 historical HTTP receipts. A successful transfer or hash is not a semantic check. F4 is a separate issuer reference and has no receipt in this set. No bank images or account data are included.",
+  "receipts": [
+    {
+      "id": "M1",
+      "url": "https://www.mayabank.ph/highinterestsavings/",
+      "resolved_url": "https://www.mayabank.ph/highinterestsavings/",
+      "status": 200,
+      "bytes": 324354,
+      "sha256": "de7a297e920238edb593cfbaf0519b13873973e17af85ade2d1aa7a45182d1ba",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "M2",
+      "url": "https://www.mayabank.ph/wp-content/uploads/2026/12/Existing-User-December-Mechanics-Table-2.jpg",
+      "resolved_url": "https://www.mayabank.ph/wp-content/uploads/2026/12/Existing-User-December-Mechanics-Table-2.jpg",
+      "status": 200,
+      "bytes": 23731,
+      "sha256": "4011f1cbcef025aa2a425999d2bfee5758fa82dbe5cb501570a5be667731298b",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "M3",
+      "url": "https://www.mayabank.ph/wp-content/uploads/2026/12/Existing-User-December-Mechanics-Table-1.jpg",
+      "resolved_url": "https://www.mayabank.ph/wp-content/uploads/2026/12/Existing-User-December-Mechanics-Table-1.jpg",
+      "status": 200,
+      "bytes": 42977,
+      "sha256": "ffdc643970c241f2909983eb28e1fddf8c3815230254e4d2c63fc2e98ef4e95f",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "S1",
+      "url": "https://www.maribank.ph/fees-rates",
+      "resolved_url": "https://www.maribank.ph/fees-rates",
+      "status": 200,
+      "bytes": 52787,
+      "sha256": "ca169eff6eab8a8fbcb77fd09c53b9ab9288d952f6c8a39951973338f14f6b69",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.maribank.ph/help-center/article/10034",
+      "resolved_url": "https://www.maribank.ph/help-center/article/10034",
+      "status": 200,
+      "bytes": 34488,
+      "sha256": "f923d8edde9d7c0feda568edf710cba3844932b7ce26b6577a927d15d9320532",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "C1",
+      "url": "https://www.cimbbank.com.ph/content/dam/cimbph/pds/2026-pds/UpSave%20Account%20Product%20Disclosure_20260601_2.3%20Base%20Rate.pdf",
+      "resolved_url": "https://www.cimbbank.com.ph/content/dam/cimbph/pds/2026-pds/UpSave%20Account%20Product%20Disclosure_20260601_2.3%20Base%20Rate.pdf",
+      "status": 200,
+      "bytes": 250243,
+      "sha256": "fce894ee0e5b8673ddcb5ee154929f0659d0af68f8448fafb7bf00ff3359dc4c",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "C2",
+      "url": "https://www.cimbbank.com.ph/content/dam/cimbph/tnc/promos/2026/20261030-earn-more-extended-til-dec-31-tnc.pdf",
+      "resolved_url": "https://www.cimbbank.com.ph/content/dam/cimbph/tnc/promos/2026/20261030-earn-more-extended-til-dec-31-tnc.pdf",
+      "status": 200,
+      "bytes": 146060,
+      "sha256": "2b360a655898b9f375eb90e0a069afcffb82224fa5491328084f7d31d940fbab",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "O1",
+      "url": "https://www.ownbank.com/protocol/42",
+      "resolved_url": "https://www.ownbank.com/protocol/42",
+      "status": 200,
+      "bytes": 42335,
+      "sha256": "ba7c8829ad9d13256bd70dd266a27c6c416edc0c7c3a6536943efd4e8298917a",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "O2",
+      "url": "https://www.ownbank.com/help-center/category/4/19/79",
+      "resolved_url": "https://www.ownbank.com/help-center/category/4/19/79",
+      "status": 200,
+      "bytes": 50082,
+      "sha256": "113c78c086855c6813c2825f8360155bc91184379fb402c3ae5b1fb38463172a",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "G1",
+      "url": "https://www.gotyme.com.ph/save-and-invest",
+      "resolved_url": "https://www.gotyme.com.ph/save-and-invest",
+      "status": 200,
+      "bytes": 105608,
+      "sha256": "66cbcbcc5972470cc5e541bb00b706a973bbb8e18d1c238584cdc98a6d2855e3",
+      "checked_utc": "2026-12-09T19:00:23+00:00"
+    },
+    {
+      "id": "G2",
+      "url": "https://www.gotyme.com.ph/account-terms-and-conditions/",
+      "resolved_url": "https://www.gotyme.com.ph/account-terms-and-conditions/",
+      "status": 200,
+      "bytes": 366883,
+      "sha256": "31bc71d7250df52fe5afd603b81bcf598bbcba5ae96a74bae9c340009114bc25",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    },
+    {
+      "id": "F1",
+      "url": "https://www.bsp.gov.ph/PaymentAndSettlement/Fees.pdf",
+      "resolved_url": "https://www.bsp.gov.ph/PaymentAndSettlement/Fees.pdf",
+      "status": 200,
+      "bytes": 311921,
+      "sha256": "63668e62102e336f1c11f0ac620181b6cd9c29fc5cebc4ea1d6e1220a70afc41",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    },
+    {
+      "id": "F2",
+      "url": "https://www.cimbbank.com.ph/en/help-and-support/customer-advisories/2025/free-fund-transfer.html",
+      "resolved_url": "https://www.cimbbank.com.ph/en/help-and-support/customer-advisories/2025/free-fund-transfer.html",
+      "status": 200,
+      "bytes": 170834,
+      "sha256": "dd7a6aeb1b477be2bfac904a8c8d536ec9228770dfdf54968df50c8c01cc9681",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    },
+    {
+      "id": "F3",
+      "url": "https://www.ownbank.com/help-center/category/3/16/60",
+      "resolved_url": "https://www.ownbank.com/help-center/category/3/16/60",
+      "status": 200,
+      "bytes": 50167,
+      "sha256": "c341cda284e140b99ca26785f0f0cf01ecf931a5ee5c213ffff97f8fbee59675",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    },
+    {
+      "id": "T1",
+      "url": "https://lawphil.net/statutes/repacts/ra2025/ra_12214_2025.html",
+      "resolved_url": "https://lawphil.net/statutes/repacts/ra2025/ra_12214_2025.html",
+      "status": 200,
+      "bytes": 52133,
+      "sha256": "c256b99a793432262f3860b8612f85dd49146d45ce098c2026f33aa7d99b82f3",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    },
+    {
+      "id": "G3",
+      "url": "https://www.gotyme.com.ph/help/goalsave/using-goalsave",
+      "resolved_url": "https://www.gotyme.com.ph/help/goalsave/funding-your-goalsave",
+      "status": 200,
+      "bytes": 76395,
+      "sha256": "4b2abe49878e09eb89e3181e7b51e5a9364d50097b3701c360c18d4bbb158fdb",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    },
+    {
+      "id": "M4",
+      "url": "https://www.maya.ph/stories/the-protections-afforded-to-digital-bank-account-holders-what-every-customer-should-know",
+      "resolved_url": "https://www.maya.ph/stories/the-protections-afforded-to-digital-bank-account-holders-what-every-customer-should-know",
+      "status": 200,
+      "bytes": 114644,
+      "sha256": "6e8ac5425e7900a81b1fb71e16fc5ce45ec10af005adec3f7c94823a00303aaf",
+      "checked_utc": "2026-12-09T19:00:24+00:00"
+    }
+  ]
+}

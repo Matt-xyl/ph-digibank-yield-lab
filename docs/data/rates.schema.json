@@ -1,0 +1,334 @@
+{
+  "type": "object",
+  "required": [
+    "version",
+    "as_of",
+    "start",
+    "end",
+    "tax_bp",
+    "tax_source",
+    "min_cents",
+    "max_cents",
+    "banks",
+    "boosts",
+    "sources"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "start": {
+      "type": "string",
+      "format": "date"
+    },
+    "end": {
+      "type": "string",
+      "format": "date"
+    },
+    "tax_bp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "tax_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "min_cents": {
+      "const": 500000
+    },
+    "max_cents": {
+      "const": 500000000
+    },
+    "banks": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "product",
+          "basis",
+          "min_cents",
+          "bands",
+          "max_daily_tx",
+          "free_transfers",
+          "fee_cents",
+          "quota_window",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "maya",
+              "own",
+              "mari",
+              "cimb",
+              "go"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "basis": {
+            "enum": [
+              360,
+              365,
+              366
+            ]
+          },
+          "min_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500000000
+          },
+          "bands": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "through",
+                "bp"
+              ],
+              "properties": {
+                "through": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 500000000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "bp": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "max_daily_tx": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_transfers": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "fee_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "quota_window": {
+            "enum": [
+              "none",
+              "day",
+              "month",
+              "unlimited"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "boosts": {
+      "type": "object",
+      "required": [
+        "wallet",
+        "new"
+      ],
+      "properties": {
+        "wallet": {
+          "type": "object",
+          "required": [
+            "bank",
+            "min_cents",
+            "bands",
+            "sources"
+          ],
+          "properties": {
+            "bank": {
+              "const": "maya"
+            },
+            "min_cents": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500000000
+            },
+            "bands": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": [
+                  "through",
+                  "bp"
+                ],
+                "properties": {
+                  "through": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "new": {
+          "type": "object",
+          "required": [
+            "bank",
+            "min_cents",
+            "bands",
+            "sources"
+          ],
+          "properties": {
+            "bank": {
+              "const": "maya"
+            },
+            "min_cents": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500000000
+            },
+            "bands": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": [
+                  "through",
+                  "bp"
+                ],
+                "properties": {
+                  "through": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500000000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "url",
+          "checked"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
