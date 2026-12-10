@@ -1,4 +1,8 @@
-# Peso Split
+# Dated transfer schedule
+
+[Open the synthetic experiment: assumptions, result, derivation and reproduction.](SCHEDULE.md)
+
+## Historical Peso Split calculator
 ### When is a higher savings rate worth splitting a deposit?
 
 A Philippine digital-bank research tool for a fixed **10 December 2026** rate snapshot. Compare five banks on the same deposit, eligibility, transfer pattern and number of days. The model compares **after-tax pesos**, not headline percentages.
