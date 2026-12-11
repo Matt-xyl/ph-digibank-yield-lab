@@ -1,55 +1,45 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f6ef">
-  <title>Peso Split | Philippine deposit worksheet</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="mast">
-  <div class="publication"><a class="wordmark" href="index.html">Peso Split</a><span>Philippine deposit worksheet</span></div>
-  <nav aria-label="Main"><a href="#allocation-summary">Results</a><a href="#scenario">Inputs</a><a href="guide.html">Worked example</a></nav>
-</header>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+  <title>Peso Split | Philippine deposit calculator</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip-link" href="#deposit">Skip to deposit</a>
+<header class="mast"><h1><a class="wordmark" href="index.html">Peso Split</a></h1>
+<nav aria-label="Main"><a href="#allocation-summary">Results</a><a href="guide.html">Worked example</a></nav></header>
 <main id="main">
-  <h1 id="sheet-title">The ₱250,000 split</h1>
-  <p class="deck">Compare five Philippine savings accounts after tax and fees using rates fixed on <time id="editionDate" datetime="2026-12-10">10 December 2026</time>. Change the deposit or Maya eligibility to recalculate.</p>
-  <noscript><p>Enable JavaScript to calculate a split, or <a href="guide.html">check the opening example by hand</a>.</p></noscript>
-  <div class="worksheet">
-    <section class="result-column" id="allocation-summary" tabindex="-1" aria-labelledby="allocation-title">
-      <h2 id="allocation-title">Allocation ledger</h2>
-      <div id="error" role="alert" hidden></div>
-      <div id="results">
-        <div class="headline-result">
-          <div><span class="caption">Net earnings</span><output id="profit" aria-label="Modeled net earnings"></output></div>
-          <div class="difference"><output id="gain" aria-label="Extra earnings"></output><span id="gainLabel">above best single bank</span></div>
-        </div>
-        <div class="capital"><h3>Where the deposit goes</h3><span id="principal"></span></div>
-        <div class="strips" id="strips" aria-hidden="true"></div>
-        <div class="ledger-head" aria-hidden="true"><span>Bank and account</span><span>Principal</span></div>
-        <div id="ledger" role="list" aria-label="Allocation by bank"></div>
-        <p class="explain" id="explain"></p>
-        <div class="comparison"><label for="basebank">Compare with</label><select id="basebank"><option value="best">Best single bank</option></select><p id="benchmark"></p></div>
-        <button id="export" type="button" title="Download an image to this device">Save calculation as PNG</button>
-      </div>
-    </section>
-    <aside id="scenario" tabindex="-1" aria-labelledby="scen">
-      <h2 id="scen">Scenario inputs</h2>
-      <div class="controls">
-        <label for="deposit">Available to park</label>
-        <div class="money"><span aria-hidden="true">₱</span><input id="deposit" type="text" inputmode="decimal" value="250,000" maxlength="16" autocomplete="off" aria-label="Deposit amount in pesos"></div>
-        <input id="dslider" type="range" min="0" max="3000" step="1" value="1700" aria-label="Deposit amount on a logarithmic scale"><div class="ends"><span>₱5,000</span><span>₱5 million</span></div>
-        <label for="mode">Maya eligibility</label><select id="mode" aria-describedby="eligtext"><option value="base">Base rate only</option><option selected value="wallet">Existing account: wallet boost (10%)</option><option value="new">Eligible new account (15%)</option></select><p class="hint" id="eligtext"></p>
+<p class="dateline">Philippine bank rates as of <time id="editionDate" datetime="2026-12-10">10 December 2026</time></p>
+<noscript><p>Enable JavaScript to calculate a split, or <a href="guide.html">check the opening example by hand</a>.</p></noscript>
+<div class="worksheet">
+<section class="amount-block" id="scenario" aria-labelledby="amount-title">
+<h2 id="amount-title"><label for="deposit">Deposit amount</label></h2>
+<div class="money"><span aria-hidden="true">₱</span><input id="deposit" type="text" inputmode="decimal" value="250,000" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Deposit amount in Philippine pesos" aria-describedby="amount-range"></div>
+<input id="dslider" type="range" min="0" max="3000" step="1" value="1700" aria-label="Deposit amount on a logarithmic scale">
+<div class="ends" id="amount-range"><span>₱5,000</span><span>₱5,000,000</span></div>
+</section>
+<section class="result-column" id="allocation-summary" tabindex="-1" aria-labelledby="sheet-title">
+<h2 id="sheet-title">Estimated earnings</h2><div id="error" role="alert" hidden></div>
+<div id="results"><div class="headline-result"><output id="profit" aria-label="Modeled net earnings"></output><p class="earn-period" id="earn-period"></p></div>
+<p class="difference"><output id="gain" aria-label="Extra earnings"></output> <span id="gainLabel"></span></p>
+<div class="capital"><h3>Deposit split</h3><span id="principal"></span></div>
+<div class="strips" id="strips" aria-hidden="true"></div>
+<table class="ledger"><caption class="sr-only">Allocation by bank</caption><thead><tr><th scope="col">Bank and account</th><th scope="col">Allocation</th></tr></thead><tbody id="ledger"></tbody></table>
+<p class="explain" id="explain"></p>
+<div class="comparison"><div class="comparison-choice"><label for="basebank">Compare with</label><select id="basebank"><option value="best">Best single bank</option></select></div><p id="benchmark"></p></div>
+<button id="export" type="button" title="Download an image to this device">Save result as PNG</button>
+</div></section>
+<aside class="settings" id="settings" aria-labelledby="scen"><h2 id="scen">Rates and costs</h2>
+<div class="controls">
+<label for="mode">Maya eligibility</label><select id="mode" aria-describedby="eligtext"><option value="base">Base rate only</option><option selected value="wallet">Existing account: wallet boost (10%)</option><option value="new">Eligible new account (15%)</option></select><p class="hint" id="eligtext"></p>
         <div class="paired"><label for="cost">Incremental mission cost</label><div class="cost-field"><span aria-hidden="true">₱</span><input id="cost" inputmode="decimal" type="text" value="100" maxlength="12" aria-label="Incremental mission cost in pesos"></div></div>
         <input id="cslider" aria-label="Mission cost in pesos up to 1000; type above for larger costs" type="range" min="0" max="1000" value="100" step="1"><div class="ends"><span>₱0</span><span>₱1,000 on slider</span></div>
         <div class="paired"><label for="days">Days earning interest</label><output id="dval" for="days">22</output></div>
         <input id="days" type="range" min="1" max="22" value="22" step="1"><div class="ends"><span>1 day</span><span id="maxday">22 days</span></div>
         <div class="paired"><label for="tx">Outgoing InstaPay transfers <small>per funded bank</small></label><input id="tx" type="number" min="0" max="100" step="1" value="0"></div>
         <details id="configure"><summary>Accounts &amp; transfer counts</summary><p class="hint">Include the accounts you can use. Leave a count blank to use the setting above. All transfers occur on one day within one month and start with unused free quotas.</p><div id="bankOptions"></div></details>
-        <a class="return" href="#allocation-summary">Return to results</a>
-      </div>
-    </aside>
-  </div>
-  <section id="curveSec" class="curve"><div class="sectionlead"><h2>When does splitting pay?</h2><p>The line shows the extra net interest over the selected single bank. The dot marks your deposit.</p></div>
+<a class="return" href="#allocation-summary">Back to results</a>
+</div></aside>
+</div>
+<section id="curveSec" class="curve"><div class="sectionlead"><h2>When does splitting pay?</h2><p>Compare the split with your chosen single bank at other deposit amounts. The dot marks your deposit.</p></div>
     <svg id="curve" role="img" aria-label="Extra net pesos by deposit size"></svg><p class="hint">Equal horizontal distances represent equal ratios between deposits. The line connects samples; the calculator uses the exact deposit and rounds the difference only at the end.</p>
   </section>
   <section class="method"><h2>Reading the results</h2><div><p id="dates"></p><p>The principal stays fixed. Interest does not compound. The model charges <span id="taxDisplay"></span> tax on interest and treats fees and mission costs as separate expenses. Accrued interest can differ from the amount a bank posts. Check availability, eligibility, liquidity, transfer limits and deposit insurance for your own account.</p>
@@ -57,7 +47,6 @@
     <details><summary>How the calculation works</summary><p>The solver tries combinations of eligible accounts and balance tiers, assigns the required minimum and directs each remaining centavo to the highest marginal after-tax rate with capacity. It compares the results after fixed costs and lets an eligible Maya account skip the boost. Only qualifying days in the snapshot count.</p><p>Outgoing transfers start with unused free quotas on one day within one month. CIMB and GoTyme have different quotas. Counts alone do not specify transaction amounts or establish that you could withdraw the entire deposit. The model excludes prior quota use, incoming fees and settlement delays; fees need not come out of principal. It does not adjust balances for risk above the deposit insurance limit. UpSave Prime, targeted rewards, loan or card missions and other products are outside this comparison. No account was accessed.</p></details>
     <p class="references"><a href="guide.html">Worked example and verification notes</a> · <a href="data/rates.json">Snapshot data</a> · <a href="data/rates.schema.json">JSON schema</a></p></div>
   </section>
-</main>
-<footer><span>Peso Split</span><span>Historical research. No accounts or transfers.</span></footer>
+</main><footer><a href="#deposit">Back to deposit</a><span>Historical research only. No accounts or transfers.</span></footer>
 <script src="rates.js"></script><script src="solver.js"></script><script src="app.js"></script>
 </body></html>
