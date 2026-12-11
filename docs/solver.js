@@ -8,6 +8,8 @@ const counter=(a)=>a.filter(x=>x>0).length;
 function better(a,b){if(!b)return true;if(a.net!==b.net)return a.net>b.net;const n=counter(a.allocation),m=counter(b.allocation);if(n!==m)return n<m;if(a.used_boost!==b.used_boost)return !a.used_boost;for(let i=0;i<a.allocation.length;i++)if(a.allocation[i]!==b.allocation[i])return a.allocation[i]>b.allocation[i];return false;}
 function prepare(d,q){
 const {days,mode,drag,transfers,enabled}=q, banks=d.banks, ids=banks.map(b=>b.id), span=(Date.parse(d.end)-Date.parse(d.start))/864e5+1;
+const limit=q.max_banks===undefined?banks.length:q.max_banks;
+if(!isInt(limit,1,banks.length))throw Error('Choose a funded-bank limit from 1 to '+banks.length+'.');
 if(!isInt(days,1,span)||!['base',...Object.keys(d.boosts)].includes(mode)||!isInt(drag,0,100000000)||!Array.isArray(transfers)||transfers.length!==5||!transfers.every(x=>isInt(x,0,100))||!Array.isArray(enabled)||!enabled.length||new Set(enabled).size!==enabled.length||!enabled.every(x=>ids.includes(x)))throw Error('Choose at least one bank and valid scenario inputs.');
 const lc=banks.reduce((v,b)=>lcm(v,BigInt(b.basis)),1n),den=lc*100000000n;
 const lists=banks.map((b,idx)=>{
@@ -28,8 +30,8 @@ const lists=banks.map((b,idx)=>{
  if(!isInt(deposit,d.min_cents,d.max_cents))throw Error('Deposit must be between ₱5,000 and ₱5,000,000, to the centavo.');
  let best=null,single=null,single_by={};for(const t of boxes){
  if(deposit<t.lo||deposit>t.hi)continue;let rem=deposit-t.lo,net=t.fixed,a=[...t.low];for(let i of t.order){if(!rem)break;let v=Math.min(t.box[i].hi-a[i],rem);a[i]+=v;rem-=v;net+=BigInt(v)*t.box[i].s;}
- const res={net,allocation:a,used_boost:t.boost};if(better(res,best))best=res;
- if(counter(a)===1){const id=ids[a.findIndex(x=>x>0)];if(better(res,single_by[id]))single_by[id]=res;if(better(res,single))single=res;}
+ const res={net,allocation:a,used_boost:t.boost};const funded=counter(a);if(funded<=limit&&better(res,best))best=res;
+ if(funded===1){const id=ids[a.findIndex(x=>x>0)];if(better(res,single_by[id]))single_by[id]=res;if(better(res,single))single=res;}
  }if(!best)throw Error('No feasible allocation.');return {best,single,single_by,den};};
 }
 return {prepare,round};

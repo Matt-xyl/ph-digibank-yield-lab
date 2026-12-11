@@ -44,9 +44,16 @@ try:
  data=json.dumps(cases[0]).encode()
  def post(data,**heads):return urlopen(Request(url,data,headers={'Content-Type':'application/json',**heads}),timeout=12)
  assert json.load(post(data))['best']['net']['rounded_cents']==round_cents(oracle(**cases[0])['best']['net'])
+ for cap in [1,2]:
+  q=case();q['max_banks']=cap
+  best=json.load(post(json.dumps(q).encode()))['best']
+  ref=oracle(**q)['best'];assert best['allocation']==ref['allocation'] and best['net']['rounded_cents']==round_cents(ref['net'])
+ try:post(json.dumps({**case(),'max_banks':0}).encode())
+ except HTTPError as e:assert e.code==400
+ else:raise Exception('API accepted an invalid funded-bank limit')
  for src,status,headers in [(b'{}',400,{}),(data,403,{'Origin':'https://example.org'}),(b'x'*4500,413,{}),(b'no',400,{})]:
   try:post(src,**headers)
   except HTTPError as e:assert e.code==status
   else:raise Exception('API accepted bad input')
 finally:srv.shutdown();srv.server_close()
-print(f'{len(cases)} actual-schema exact portfolio/single/individual-bank/centavo parity scenarios + 50 nonmonotone synthetic; {checks} refusals; 5 loopback API tests passed.')
+print(f'{len(cases)} actual-schema exact portfolio/single/individual-bank/centavo parity scenarios + 50 nonmonotone synthetic; {checks} refusals; 8 loopback API tests passed.')

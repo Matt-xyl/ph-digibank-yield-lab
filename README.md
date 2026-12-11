@@ -7,6 +7,8 @@ Peso Split compares five Philippine digital banks using rates fixed on **10 Dece
 
 Take 22 earning days and a qualified existing Maya customer with ₱250,000. The wallet mission costs an extra ₱100. Putting ₱100,000 in Maya and ₱150,000 in Own It yields ₱660.86 in modeled net earnings. Maya is also the best eligible single bank for this example: it yields ₱599.18 on the entire deposit. Splitting adds ₱61.68. Without the boost, the optimum puts everything in Own It. The example is not a recommendation to open or fund an account.
 
+To limit the number of accounts you actually fund, open **Accounts & transfer counts** and choose **Maximum funded banks**. With one bank the result is the best eligible single-bank return. A cap never forces an extra bank to receive money. The default still considers every eligible bank. In the local API use the optional integer field `max_banks` (1–5).
+
 ## Branches & Major Variants
 
 | Offline experiment | Finding |

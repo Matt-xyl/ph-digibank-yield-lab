@@ -21,7 +21,7 @@ class Handler(SimpleHTTPRequestHandler):
    n=int(self.headers.get('Content-Length','0'))
    if not 0<n<=4096:return reply(413,{'error':'body must be 1–4096 bytes'})
    args=json.loads(self.rfile.read(n))
-   if not isinstance(args,dict) or 'deposit' not in args or set(args)-{'deposit','days','mode','drag','transfers','enabled'}:raise ValueError('unknown or missing field')
+   if not isinstance(args,dict) or 'deposit' not in args or set(args)-{'deposit','days','mode','drag','transfers','enabled','max_banks'}:raise ValueError('unknown or missing field')
    result=oracle(**args);result['gain_over_best_single']=result['best']['net']-result['single']['net'];reply(200,pack(result))
   except (TypeError,ValueError,KeyError,IndexError,UnicodeError) as e:reply(400,{'error':str(e)})
 if __name__=='__main__':

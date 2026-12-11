@@ -20,7 +20,7 @@ function makeInputs(){
  let tax=elem('a',null,niceBP(D.tax_bp)+' tax: '+D.tax_source);tax.href=D.sources[D.tax_source].url;$('sources').append(tax);
  $('dslider').value=Math.round(1000*Math.log10(cents($('deposit').value)/D.min_cents));
 }
-function config(){return {days:integer($('days')),mode:$('mode').value,drag:cents($('cost').value),enabled:ids.filter(id=>$('use-'+id).checked),transfers:ids.map(id=>$('count-'+id).value===''?integer($('tx')):integer($('count-'+id)))};}
+function config(){return {max_banks:integer($('bankLimit')),days:integer($('days')),mode:$('mode').value,drag:cents($('cost').value),enabled:ids.filter(id=>$('use-'+id).checked),transfers:ids.map(id=>$('count-'+id).value===''?integer($('tx')):integer($('count-'+id)))};}
 const queue=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});};
 function renderCurve(calc,amount,r,b,q){
  let svg=$('curve'),w=Math.max(240,svg.clientWidth),h=svg.clientHeight||210,ml=53,mr=16,mt=17,mb=33,x0=D.min_cents,x1=D.max_cents,span=Math.log(x1/x0),xl=(v)=>ml+(w-ml-mr)*Math.log(v/x0)/span,ref=s=>b==='best'?s.single:s.single_by[b];let points=[amount,x0,x1,10000000,100000000];for(let i=0;i<=70;i++)points.push(Math.round(x0*Math.exp(span*i/70)));points=[...new Set(points)].sort((a,b)=>a-b);
@@ -42,7 +42,7 @@ function draw(){try{
  $('ledger').replaceChildren();$('strips').replaceChildren();
  D.banks.forEach((bank,j)=>{let c=r.best.allocation[j],isAvail=!!r.single_by[bank.id],row=elem('tr',c?'funded':'zero'),cell=elem('th'),left=elem('div','bank-name'),dot=elem('span','dot');cell.scope='row';dot.setAttribute('aria-hidden','true');dot.style.setProperty('--c',ink[j]);const names=elem('div'),sub=!q.enabled.includes(bank.id)?'Excluded by you':!isAvail?'Transfer count not feasible':bank.product;names.append(elem('strong',null,bank.name),elem('span','account',sub));left.append(dot,names);cell.append(left);row.append(cell,elem('td','amt',amt(c)));$('ledger').append(row);if(c){let strip=elem('span');strip.style.width=(c/amount*100)+'%';strip.style.backgroundColor=ink[j];strip.dataset.bank=bank.name;strip.dataset.amount=amt(c);$('strips').append(strip);}});
  const act=counterOf(r.best.allocation),fee=D.banks.reduce((n,z,i)=>n+(r.best.allocation[i]?Math.max(0,q.transfers[i]-z.free_transfers)*z.fee_cents:0),0),cost=r.best.used_boost?q.drag:0;
- $('explain').textContent=(act===1?'One account is enough.':tiny?'The exact split wins by less than one centavo; the difference rounds to zero.':'The model funds '+act+' accounts.')+' Transfer fees: '+amt(fee)+'. Extra mission cost: '+amt(cost)+'. '+(r.best.used_boost?'Maya earns its boost.':q.mode==='base'?'Maya uses its base rate.':'The model skips the boost.');
+ $('explain').textContent=(act===1?'One account is enough.':tiny?'The exact split wins by less than one centavo; the difference rounds to zero.':'The model funds '+act+' accounts.')+(q.max_banks<ids.length?' Funded-bank limit: '+q.max_banks+'.':'')+' Transfer fees: '+amt(fee)+'. Extra mission cost: '+amt(cost)+'. '+(r.best.used_boost?'Maya earns its boost.':q.mode==='base'?'Maya uses its base rate.':'The model skips the boost.');
  $('benchmark').textContent='All '+amt(amount)+' in '+nm+' earns '+peso(L.round(bench.net,r.den))+' over '+q.days+(q.days===1?' day.':' days.')+' The difference is rounded once, after subtraction.';
  active={q,r,amount,bench,nm,baseName,fee,cost,delta,tiny};renderCurve(calc,amount,r,b,q);
  }catch(e){active=null;$('results').hidden=true;$('curveSec').hidden=true;$('error').hidden=false;$('error').textContent=e.message;}}
@@ -55,7 +55,7 @@ function snap(){if(!active)return;const {q,r,amount,bench,nm,baseName,fee,cost,d
  tx(q.days+' earning days; '+Number((D.tax_bp/100).toFixed(2))+'% tax; '+amt(fee)+' transfer fees; '+amt(cost)+' mission cost incurred',60,670,'23px Arial');
  tx('Maya: '+(q.mode==='base'?'base only':q.mode==='wallet'?'wallet boost eligible':'new-user boost eligible')+'; '+(r.best.used_boost?'boost used':'not used')+'; entered cost '+amt(q.drag),60,710,'23px Arial');
  tx('Feasible in this model: '+D.banks.filter(b=>r.single_by[b.id]).map(b=>b.name).join(', '),60,750,'22px Arial');
- tx('Outgoing counts, in shown bank order: '+q.transfers.join(' / '),60,786,'22px Arial');
+ tx('Outgoing counts, in shown bank order: '+q.transfers.join(' / ')+(q.max_banks<ids.length?'; funded-bank limit: '+q.max_banks:''),60,786,'22px Arial');
  tx('Constant principal. Accrual estimate, not a bank posting or personal advice.',60,839,'22px Arial','#4d5961');
  c.toBlob(blob=>{if(!blob)return;const a=elem('a');a.href=URL.createObjectURL(blob);a.download='peso-split-snapshot.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},'image/png');
 }

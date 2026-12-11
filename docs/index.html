@@ -35,7 +35,7 @@
         <div class="paired"><label for="days">Days earning interest</label><output id="dval" for="days">22</output></div>
         <input id="days" type="range" min="1" max="22" value="22" step="1"><div class="ends"><span>1 day</span><span id="maxday">22 days</span></div>
         <div class="paired"><label for="tx">Outgoing InstaPay transfers <small>per funded bank</small></label><input id="tx" type="number" min="0" max="100" step="1" value="0"></div>
-        <details id="configure"><summary>Accounts &amp; transfer counts</summary><p class="hint">Include the accounts you can use. Leave a count blank to use the setting above. All transfers occur on one day within one month and start with unused free quotas.</p><div id="bankOptions"></div></details>
+        <details id="configure"><summary>Accounts &amp; transfer counts</summary><p class="hint">Include the accounts you can use. Leave a count blank to use the setting above. All transfers occur on one day within one month and start with unused free quotas.</p><label for="bankLimit">Maximum funded banks</label><select id="bankLimit" aria-describedby="limit-note"><option value="5" selected>All eligible banks</option><option value="1">1 bank</option><option value="2">Up to 2 banks</option><option value="3">Up to 3 banks</option><option value="4">Up to 4 banks</option></select><p id="limit-note" class="hint">Only accounts that receive a positive amount count toward this limit.</p><div id="bankOptions"></div></details>
 <a class="return" href="#allocation-summary">Back to results</a>
 </div></aside>
 </div>

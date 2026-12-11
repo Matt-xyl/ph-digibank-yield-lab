@@ -63,9 +63,10 @@ def merit(x,b,prof,days,drag,n,d):
   total+=max(0,hi-lo)*seg['bp'];lo=hi
  fees=max(0,n-b['free_transfers'])*b['fee_cents']
  return Q(total*days*(10000-d['tax_bp']),b['basis']*10000**2)-fees-(drag if boost else 0)
-def oracle(deposit,days=22,mode='wallet',drag=10000,transfers=(0,0,0,0,0),enabled=None,d=None):
+def oracle(deposit,days=22,mode='wallet',drag=10000,transfers=(0,0,0,0,0),enabled=None,d=None,max_banks=5):
  d=D if d is None else d;bs=d['banks'];ids=[b['id'] for b in bs];enabled=ids if enabled is None else enabled
  checkargs(deposit,days,mode,drag,transfers,enabled,d)
+ if type(max_banks) is not int or not 1<=max_banks<=len(bs): raise ValueError('funded-bank limit must be an integer from 1 to 5')
  best=single=None;single_by={}; evals=0
  for profs in itertools.product(*(profiles(b,mode,d) for b in bs)):
   knots=[]
@@ -88,7 +89,7 @@ def oracle(deposit,days=22,mode='wallet',drag=10000,transfers=(0,0,0,0,0),enable
     gain+=v;actual|= p[0] and a[i]>0
    else:
     cnt=sum(x>0 for x in a);key=(gain,-cnt,not actual,a);evals+=1
-    if best is None or key>best:best=key
+    if cnt<=max_banks and (best is None or key>best):best=key
     if cnt==1:
      bank=ids[next(i for i,x in enumerate(a) if x)];single_by[bank]=max(single_by.get(bank,key),key)
      if single is None or key>single:single=key
