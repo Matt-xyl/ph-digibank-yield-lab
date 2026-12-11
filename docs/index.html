@@ -8,7 +8,7 @@
 <nav aria-label="Main"><a href="#allocation-summary">Results</a><a href="guide.html">Worked example</a></nav></header>
 <main id="main">
 <p class="dateline">Philippine bank rates as of <time id="editionDate" datetime="2026-12-10">10 December 2026</time></p>
-<noscript><p>Enable JavaScript to calculate a split, or <a href="guide.html">check the opening example by hand</a>.</p></noscript>
+<noscript><p>Enable JavaScript to calculate an allocation, or <a href="guide.html">check the opening example by hand</a>.</p></noscript>
 <div class="worksheet">
 <section class="amount-block" id="scenario" aria-labelledby="amount-title">
 <h2 id="amount-title"><label for="deposit">Deposit amount</label></h2>
@@ -20,7 +20,7 @@
 <h2 id="sheet-title">Estimated earnings</h2><div id="error" role="alert" hidden></div>
 <div id="results"><div class="headline-result"><output id="profit" aria-label="Modeled net earnings"></output><p class="earn-period" id="earn-period"></p></div>
 <p class="difference"><output id="gain" aria-label="Extra earnings"></output> <span id="gainLabel"></span></p>
-<div class="capital"><h3>Deposit split</h3><span id="principal"></span></div>
+<div class="capital"><h3 id="allocation-kind">Deposit allocation</h3><span id="principal"></span></div>
 <div class="strips" id="strips" aria-hidden="true"></div>
 <table class="ledger"><caption class="sr-only">Allocation by bank</caption><thead><tr><th scope="col">Bank and account</th><th scope="col">Allocation</th></tr></thead><tbody id="ledger"></tbody></table>
 <p class="explain" id="explain"></p>
@@ -39,7 +39,7 @@
 <a class="return" href="#allocation-summary">Back to results</a>
 </div></aside>
 </div>
-<section id="curveSec" class="curve"><div class="sectionlead"><h2>When does splitting pay?</h2><p>Compare the split with your chosen single bank at other deposit amounts. The dot marks your deposit.</p></div>
+<section id="curveSec" class="curve"><div class="sectionlead"><h2>Difference from the chosen single bank</h2><p>The line compares the allocation with the single-bank benchmark at each deposit amount. The dot marks your deposit.</p></div>
     <svg id="curve" role="img" aria-label="Extra net pesos by deposit size"></svg><p class="hint">Equal horizontal distances represent equal ratios between deposits. The line connects samples; the calculator uses the exact deposit and rounds the difference only at the end.</p>
   </section>
   <section class="method"><h2>Reading the results</h2><div><p id="dates"></p><p>The principal stays fixed. Interest does not compound. The model charges <span id="taxDisplay"></span> tax on interest and treats fees and mission costs as separate expenses. Accrued interest can differ from the amount a bank posts. Check availability, eligibility, liquidity, transfer limits and deposit insurance for your own account.</p>
