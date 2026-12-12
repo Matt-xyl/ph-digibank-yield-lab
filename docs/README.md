@@ -1,4 +1,4 @@
-# Peso Split | Static edition
+# Deposit calculator | Static edition
 
 Extract the entire download. Open `index.html` to run the calculator or `guide.html` for the two worked checks. Neither requires a web server, a bank account, a network connection or a software install.
 

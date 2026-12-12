@@ -1,20 +1,21 @@
-# Peso Split
-### When is a higher savings rate worth splitting a deposit?
+# Philippine deposit calculator
 
-Peso Split compares five Philippine digital banks using rates fixed on **10 December 2026**. Give each bank the same deposit, eligibility conditions, transfer pattern and number of days. The result is how many pesos you would keep after tax.
+[Open the calculator](https://matt-xyl.github.io/ph-deposit-calculator/) · [Worked example](docs/guide.html) · [Rate data](docs/data/rates.json)
 
-[Open the live calculator](https://matt-xyl.github.io/ph-digibank-yield-lab/), [open the offline copy](docs/index.html) from a local checkout, [read the worked example](docs/guide.html), or inspect the [dated input data](docs/data/rates.json). GitHub displays HTML files as source. Use the Pages site to run the calculator, or download the repository and open `docs/index.html`. Neither option requires installation or a bank connection.
+Compare after-tax interest at five Philippine digital banks using the rates recorded on **10 December 2026**. The calculator accounts for balance limits, transfer fees and the cost of qualifying for promotional rates. It can compare a deposit at one bank with the same amount divided among several banks.
+
+To use it offline, download the repository and open [docs/index.html](docs/index.html) in a browser. The calculation runs locally without a bank connection.
 
 Take 22 earning days and a qualified existing Maya customer with ₱250,000. The wallet mission costs an extra ₱100. Putting ₱100,000 in Maya and ₱150,000 in Own It yields ₱660.86 in modeled net earnings. Maya is also the best eligible single bank for this example: it yields ₱599.18 on the entire deposit. Splitting adds ₱61.68. Without the boost, the optimum puts everything in Own It. The example is not a recommendation to open or fund an account.
 
 To limit the number of accounts you actually fund, open **Accounts & transfer counts** and choose **Maximum funded banks**. With one bank the result is the best eligible single-bank return. A cap never forces an extra bank to receive money. The default still considers every eligible bank. In the local API use the optional integer field `max_banks` (1–5).
 
-## Branches & Major Variants
+## Rate changes and transfer schedules
 
 | Offline experiment | Finding |
 |---|---|
-| [Robust allocation](https://github.com/Matt-xyl/ph-digibank-yield-lab/tree/variant/robust-allocation) | On three synthetic rate paths, a ₱40,000/₱70,000 split raises worst-case modeled interest from ₱60.27 to ₱252.05. |
-| [Transfer schedule](https://github.com/Matt-xyl/ph-digibank-yield-lab/tree/variant/transfer-schedule) | Two dated moves and ₱0.40 of fees yield ₱6.3397 in the small synthetic example; more than one schedule is optimal. |
+| [Robust allocation](https://github.com/Matt-xyl/ph-deposit-calculator/tree/variant/robust-allocation) | On three synthetic rate paths, a ₱40,000/₱70,000 split raises worst-case modeled interest from ₱60.27 to ₱252.05. |
+| [Transfer schedule](https://github.com/Matt-xyl/ph-deposit-calculator/tree/variant/transfer-schedule) | Two dated moves and ₱0.40 of fees yield ₱6.3397 in the small synthetic example; more than one schedule is optimal. |
 
 Both branch experiments use invented accounts and rates. The historical five-bank calculator still uses the original disclosures.
 

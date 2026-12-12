@@ -50,7 +50,7 @@ function draw(){try{
 const counterOf=a=>a.filter(x=>x>0).length;
 function snap(){if(!active)return;const {q,r,amount,bench,nm,baseName,fee,cost,delta,tiny}=active,c=document.createElement('canvas');c.width=1200;c.height=880;let g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1200,880);
  const tx=(txt,x,y,font,color='#19232b')=>{g.fillStyle=color;g.font=font;g.fillText(txt,x,y);},line=(y)=>{g.fillStyle='#c9d1d5';g.fillRect(60,y,1080,1);};
- tx('Peso Split',60,66,'bold 40px Arial');tx('Rate snapshot: '+D.start+' to '+D.end,630,65,'23px Arial');line(90);
+ tx('Deposit calculator',60,66,'bold 40px Arial');tx('Rate snapshot: '+D.start+' to '+D.end,630,65,'23px Arial');line(90);
  tx(amt(amount)+' to allocate',60,164,'54px Arial');tx(peso(L.round(r.best.net,r.den))+' net earnings',60,234,'bold 50px Arial','#1854a0');tx((tiny?'<₱0.01':(delta>0?'+':'')+peso(delta))+' vs '+nm+' alone ('+peso(L.round(bench.net,r.den))+')',60,280,'30px Arial');line(312);
  D.banks.forEach((b,i)=>{let yy=356+i*57;g.fillStyle=r.best.allocation[i]?ink[i]:'#c9d1d5';g.fillRect(61,yy-17,9,17);tx(b.name,85,yy,'28px Arial');g.textAlign='right';tx(amt(r.best.allocation[i]),1140,yy,'28px Consolas');g.textAlign='left';line(yy+16);});
  tx(q.days+' earning days; '+Number((D.tax_bp/100).toFixed(2))+'% tax; '+amt(fee)+' transfer fees; '+amt(cost)+' mission cost incurred',60,670,'23px Arial');

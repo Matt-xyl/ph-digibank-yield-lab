@@ -32,6 +32,6 @@ class ResultNavigationTests(unittest.TestCase):
         self.assertNotIn("hidden", parsed.targets["allocation-summary"])
     def test_readme_offers_both_online_and_offline(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("https://matt-xyl.github.io/ph-digibank-yield-lab/", readme)
+        self.assertIn("https://matt-xyl.github.io/ph-deposit-calculator/", readme)
         self.assertIn("(docs/index.html)", readme)
 

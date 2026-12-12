@@ -1,4 +1,4 @@
-"""Optional loopback-only HTTP API + preview for Peso Split. Front end also runs entirely on GitHub Pages or file://."""
+"""Optional loopback-only HTTP API + preview for Deposit calculator. Front end also runs entirely on GitHub Pages or file://."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from urllib.parse import urlsplit

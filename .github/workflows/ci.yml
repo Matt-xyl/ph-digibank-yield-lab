@@ -1,4 +1,4 @@
-name: Check Peso Split
+name: Check deposit calculator
 
 on:
   push:
